@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codifia e Implementa</title>
+  
+  <style>
+    /* Desplazamiento suave */
+    html { scroll-behavior: smooth; }
+
+    /* Fondo degradado azul suave a blanco */
+    body {
+      font-family: 'Trebuchet MS', 'Lucida Sans Unicode', cursive;
+      background: linear-gradient(135deg, #64b5f6, #ffffff);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+    }
+
+    /* Header con icono arriba a la izquierda */
+    .header {
+      width: 100%;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 10px 20px;
+      position: absolute;
+      top: 30px; /* 🔽 Bajamos el icono un poco */
+      left: 0;
+    }
+    .icono-regreso {
+      width: 60px;
+      height: auto;
+      border-radius: 50%;
+      cursor: pointer;
+      margin-right: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+    .icono-regreso:hover {
+      transform: scale(1.1);
+    }
+
+    /* Título animado */
+    .titulo {
+      font-size: 3rem;
+      font-weight: bold;
+      text-align: center;
+      color: #0d47a1;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+      margin-top: 100px; /* 🔽 Ajustamos para que no se encime */
+      margin-bottom: 40px;
+      animation: animarTitulo 3s ease-in-out infinite alternate;
+    }
+    @keyframes animarTitulo {
+      from { color: #0d47a1; transform: scale(0.95) rotate(-2deg); opacity: 0.7; }
+      to   { color: #1565c0; transform: scale(1.05) rotate(2deg); opacity: 1; }
+    }
+
+    /* Bloques de información */
+    .info {
+      max-width: 800px;
+      background: rgba(255,255,255,0.9);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      font-size: 1.1rem;
+      color: #333;
+      line-height: 1.6;
+      margin-top: 20px;
+      animation: aparecer 2s ease-in-out;
+      text-align: center;
+    }
+    .info h2 {
+      text-align: center;
+      color: #0d47a1;
+      margin-bottom: 15px;
+    }
+
+    .info img {
+      margin-top: 15px;
+      width: 400px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+    .info img:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Botón subir */
+    .btn-subir {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 24px;
+      background-color: #0d47a1;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+    .btn-subir:hover {
+      background-color: #1565c0;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- Header con icono de regreso -->
+  <header class="header">
+    <a href="materias.html">
+      <img class="icono-regreso" src="regreso.jpg" alt="Regresar a Materias">
+    </a>
+  </header>
+
+  <!-- Título principal -->
+  <h1 class="titulo">Codifia e Implementa software</h1>
+
+  <!-- Programación orientada a objetos -->
+  <section class="info">
+    <h2>Programación Orientada a Objetos</h2>
+    <p>
+      La programación orientada a objetos (POO) es un paradigma que organiza el software en torno a objetos, 
+      que representan entidades con atributos (datos) y métodos (funciones). Este enfoque facilita la reutilización 
+      de código, la modularidad y el mantenimiento de sistemas complejos.
+    </p>
+    <img class="objetos" src="objetos.jpg" alt="objetos">
+  </section>
+
+  <!-- Encapsulamiento -->
+  <section class="info">
+    <h2>Encapsulamiento</h2>
+    <p>
+      El encapsulamiento consiste en ocultar los detalles internos de un objeto y exponer solo lo necesario 
+      para su uso. Esto protege los datos y asegura que solo se acceda a ellos mediante métodos definidos, 
+      garantizando seguridad y control en la manipulación de la información.
+    </p>
+    <img class="programacion" src="programacion.jpg" alt="programacion">
+  </section>
+
+  <!-- Herencia -->
+  <section class="info">
+    <h2>Herencia en la Programación</h2>
+    <p>
+      La herencia permite que una clase derive de otra, heredando sus atributos y métodos. 
+      Esto fomenta la reutilización de código y la creación de jerarquías, donde las clases hijas 
+      pueden extender o modificar el comportamiento de las clases padres.
+    </p>
+    <img class="herencia" src="herencia.jpg" alt="herencia">
+  </section>
+
+  <!-- Punto de venta -->
+  <section class="info">
+    <h2>¿Qué es un Punto de Venta?</h2>
+    <p>
+      Un punto de venta (POS) es un sistema que permite registrar transacciones comerciales, 
+      gestionar inventarios y emitir comprobantes. Es fundamental en negocios para controlar 
+      las ventas y mejorar la atención al cliente.
+    </p>
+    <img class="punto-venta" src="punto de venta.jpg" alt="punto de venta">
+  </section>
+
+  <!-- Cómo se genera un punto de venta -->
+  <section class="info">
+    <h2>¿Qué se necesita y cómo se genera un Punto de Venta?</h2>
+    <p>
+      Para implementar un punto de venta se requiere hardware (computadora, lector de códigos, impresora de tickets) 
+      y software especializado. Se genera configurando productos, precios, usuarios y métodos de pago, 
+      integrando todo en una plataforma que facilite la operación diaria del negocio.
+    </p>
+    <img class="generar" src="generar.jpg" alt="generar">
+  </section>
+
+  <!-- Sección PDF -->
+  <center><div class="contenedor-pdf">
+    <h3>Documento PDF: actividades</h3>
+    <embed src="codica e implementa.pdf" type="application/pdf" class="pdf" width="600" height="500">
+  </div></center>
+
+  <!-- Botón Subir -->
+  <div style="text-align:center;">
+    <a href="#top" class="btn-subir">Subir</a>
+  </div>
+</body>
+</html>

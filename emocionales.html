@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recursos Socioemocionales</title>
+  <style>
+    /* Desplazamiento suave */
+    html { scroll-behavior: smooth; }
+
+    /* Fondo degradado verde suave a blanco */
+    body {
+      font-family: 'Trebuchet MS', 'Lucida Sans Unicode', cursive;
+      background: linear-gradient(135deg, #81c784, #ffffff);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+    }
+
+    /* Header con icono de regreso */
+    .header {
+      width: 100%;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 10px 20px;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+    .icono-regreso {
+      width: 60px;
+      height: auto;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+    .icono-regreso:hover { transform: scale(1.1); }
+
+    /* Título animado */
+    .titulo {
+      font-size: 3rem;
+      font-weight: bold;
+      text-align: center;
+      color: #1b5e20;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+      margin-top: 80px;
+      margin-bottom: 40px;
+      animation: animarTitulo 3s ease-in-out infinite alternate;
+    }
+    @keyframes animarTitulo {
+      from { color: #1b5e20; transform: scale(0.95) rotate(-2deg); opacity: 0.7; }
+      to   { color: #2e7d32; transform: scale(1.05) rotate(2deg); opacity: 1; }
+    }
+
+    /* Bloques de información */
+    .info {
+      max-width: 800px;
+      background: rgba(255,255,255,0.9);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      font-size: 1.1rem;
+      color: #333;
+      line-height: 1.6;
+      margin-top: 20px;
+      animation: aparecer 2s ease-in-out;
+      text-align: center;
+    }
+    .info h2 {
+      color: #1b5e20;
+      margin-bottom: 15px;
+    }
+
+    /* Estilo para imágenes dentro de cada sección */
+    .info img {
+      width: 400px;
+      border-radius: 20px;
+      margin-top: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      animation: aparecer 2s ease-in-out;
+    }
+    .info img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Botón subir */
+    .btn-subir {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 24px;
+      background-color: #1b5e20;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+    .btn-subir:hover {
+      background-color: #2e7d32;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header con icono de regreso -->
+  <header class="header" id="top">
+    <a href="materias.html">
+      <img class="icono-regreso" src="regreso.jpg" alt="Regresar a Materias">
+    </a>
+  </header>
+
+  <!-- Título principal -->
+  <h1 class="titulo">Recursos Socioemocionales</h1>
+
+  <!-- Información sobre los valores -->
+  <section class="info">
+    <h2>Los Valores</h2>
+    <p>
+      Los valores son principios que guían nuestra conducta y nos ayudan a convivir en sociedad. 
+      Entre los más importantes se encuentran el respeto, la honestidad, la responsabilidad y la solidaridad.
+    </p>
+    <img src="valores.jpg" alt="valores">
+  </section>
+
+  <!-- Información sobre las drogas -->
+  <section class="info">
+    <h2>Las Drogas</h2>
+    <p>
+      El consumo de drogas afecta la salud física y emocional, además de tener consecuencias sociales y legales. 
+      Es fundamental promover la prevención y la toma de decisiones responsables para evitar riesgos.
+    </p>
+    <img src="drogas.jpg" alt="drogas">
+  </section>
+
+  <!-- Información sobre el noviazgo -->
+  <section class="info">
+    <h2>El Noviazgo</h2>
+    <p>
+      El noviazgo debe basarse en el respeto, la confianza y la comunicación. 
+      Una relación sana fortalece la autoestima y fomenta el crecimiento personal de ambos integrantes.
+    </p>
+    <img src="noviazgo.jpg" alt="noviazgo">
+  </section>
+
+  <!-- Información sobre la amistad -->
+  <section class="info">
+    <h2>La Amistad</h2>
+    <p>
+      La amistad es un vínculo afectivo que se construye con apoyo mutuo, confianza y empatía. 
+      Los amigos son un soporte emocional importante en diferentes etapas de la vida.
+    </p>
+    <img src="amistad.jpg" alt="amistad">
+  </section>
+
+  <!-- Información sobre las emociones -->
+  <section class="info">
+    <h2>Las Emociones</h2>
+    <p>
+      Las emociones forman parte de nuestra vida diaria y nos ayudan a comprender lo que sentimos. 
+      Aprender a reconocerlas y gestionarlas es clave para el bienestar socioemocional.
+    </p>
+    <img src="emociones.jpg" alt="emociones">
+  </section>
+
+  <!-- Información sobre la violencia -->
+  <section class="info">
+    <h2>La Violencia</h2>
+    <p>
+      La violencia afecta la convivencia y el desarrollo personal. 
+      Es importante promover la cultura de paz, el diálogo y la resolución pacífica de conflictos.
+    </p>
+    <img src="violencia.jpg" alt="violencia">
+  </section>
+
+  <!-- Sección PDF -->
+  <div class="contenedor-pdf">
+    <center><h3>Documento PDF: Trabajos realizados</h3></center>
+    <embed src="actividades emocionales.pdf" type="application/pdf" class="pdf" width="600" height="500">
+  </div>
+
+  <!-- Botón Subir -->
+  <div style="text-align:center;">
+    <a href="#top" class="btn-subir">Subir</a>
+  </div>
+</body>
+</html>

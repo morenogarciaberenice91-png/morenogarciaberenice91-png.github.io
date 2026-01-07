@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuestionario final</title>
+  <style>
+    body {
+      font-family: 'Trebuchet MS', sans-serif;
+      background: linear-gradient(135deg, #f9a825, #ffffff); /* naranja suave a blanco */
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .titulo {
+      font-size: 3rem;
+      font-weight: bold;
+      text-align: center;
+      color: #e65100;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+      margin-bottom: 30px;
+      animation: animarTitulo 3s ease-in-out infinite alternate;
+    }
+    @keyframes animarTitulo {
+      from { color: #e65100; transform: scale(0.95); opacity: 0.7; }
+      to   { color: #ff9800; transform: scale(1.05); opacity: 1; }
+    }
+
+    .formulario, .cuestionario, .resultado {
+      background: rgba(255,255,255,0.9);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      max-width: 800px;
+      width: 100%;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .pregunta {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #e65100;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+    button:hover {
+      background-color: #ff9800;
+      transform: scale(1.05);
+    }
+
+    .icono-inicio {
+      width: 60px;
+      height: auto;
+      border-radius: 50%;
+      cursor: pointer;
+      margin-top: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+    .icono-inicio:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <h1 class="titulo">Cuestionario final</h1>
+
+  <!-- Formulario inicial -->
+  <div class="formulario" id="formulario">
+    <h2>Ingresa tus datos</h2>
+    <label>Nombre: <input type="text" id="nombre" required></label><br><br>
+    <label>Fecha de nacimiento: <input type="date" id="fecha" required></label><br><br>
+    <button onclick="iniciarCuestionario()">Comenzar</button>
+  </div>
+
+  <!-- Cuestionario -->
+  <form class="cuestionario" id="cuestionario" style="display:none;">
+    <h2>Responde las preguntas</h2>
+    <div id="preguntas"></div>
+    <button type="button" onclick="finalizar()">Finalizar</button>
+  </form>
+
+  <!-- Resultado -->
+  <div class="resultado" id="resultado" style="display:none;"></div>
+
+  <script>
+    const preguntasData = [
+      {pregunta:"¿Cuál es el estado de la materia que no tiene forma ni volumen definido?", opciones:["Sólido","Líquido","Gas"], respuesta:"Gas"},
+      {pregunta:"¿Qué estudia la química?", opciones:["La materia y sus transformaciones","Los planetas","La historia"], respuesta:"La materia y sus transformaciones"},
+      {pregunta:"¿Qué es la herencia en programación orientada a objetos?", opciones:["Copiar código","Reutilizar atributos y métodos","Eliminar clases"], respuesta:"Reutilizar atributos y métodos"},
+      {pregunta:"¿Qué significa encapsulamiento?", opciones:["Ocultar detalles internos","Mostrar todo","Duplicar datos"], respuesta:"Ocultar detalles internos"},
+      {pregunta:"¿Qué es un punto de venta?", opciones:["Sistema para registrar transacciones","Un lugar físico","Una tienda virtual"], respuesta:"Sistema para registrar transacciones"},
+      {pregunta:"¿Qué es un prototipo en diseño de software?", opciones:["Versión preliminar","Producto final","Error"], respuesta:"Versión preliminar"},
+      {pregunta:"¿Qué es la programación orientada a objetos?", opciones:["Paradigma basado en objetos","Paradigma basado en funciones","Paradigma basado en datos"], respuesta:"Paradigma basado en objetos"},
+      {pregunta:"¿Qué es la empatía en recursos socioemocionales?", opciones:["Ponerse en el lugar del otro","Ignorar emociones","Controlar a otros"], respuesta:"Ponerse en el lugar del otro"},
+      {pregunta:"¿Qué propiedad física describe la masa?", opciones:["Cantidad de materia","Color","Forma"], respuesta:"Cantidad de materia"},
+      {pregunta:"¿Qué propiedad química describe la combustión?", opciones:["Reacción con oxígeno","Color","Volumen"], respuesta:"Reacción con oxígeno"},
+      {pregunta:"¿Qué es modularidad en software?", opciones:["Dividir en partes","Unir todo","Eliminar funciones"], respuesta:"Dividir en partes"},
+      {pregunta:"¿Qué es la conservación de la materia?", opciones:["No se crea ni se destruye","Se destruye","Se crea"], respuesta:"No se crea ni se destruye"},
+      {pregunta:"¿Qué es un ciclo en programación?", opciones:["Repetición de pasos","Un error","Un dato"], respuesta:"Repetición de pasos"},
+      {pregunta:"¿Qué es un símbolo en diagramas de flujo?", opciones:["Representación gráfica","Un número","Un texto"], respuesta:"Representación gráfica"},
+      {pregunta:"¿Qué es la densidad?", opciones:["Relación masa/volumen","Color","Forma"], respuesta:"Relación masa/volumen"},
+      {pregunta:"¿Qué es la solidaridad?", opciones:["Apoyo mutuo","Ignorar a otros","Competencia"], respuesta:"Apoyo mutuo"},
+      {pregunta:"¿Qué es un método en POO?", opciones:["Función dentro de una clase","Un dato","Un objeto"], respuesta:"Función dentro de una clase"},
+      {pregunta:"¿Qué es un atributo en POO?", opciones:["Dato dentro de una clase","Una función","Un error"], respuesta:"Dato dentro de una clase"},
+      {pregunta:"¿Qué es la historia social?", opciones:["Estudio de sociedades","Estudio de planetas","Estudio de química"], respuesta:"Estudio de sociedades"},
+      {pregunta:"¿Qué es la resiliencia?", opciones:["Capacidad de superar dificultades","Ignorar problemas","Evitar emociones"], respuesta:"Capacidad de superar dificultades"}
+    ];
+
+    function iniciarCuestionario(){
+      const nombre = document.getElementById("nombre").value;
+      const fecha = document.getElementById("fecha").value;
+      if(nombre && fecha){
+        document.getElementById("formulario").style.display="none";
+        document.getElementById("cuestionario").style.display="block";
+        cargarPreguntas();
+      } else {
+        alert("Por favor ingresa tu nombre y fecha de nacimiento");
+      }
+    }
+
+    function cargarPreguntas(){
+      const contenedor = document.getElementById("preguntas");
+      preguntasData.forEach((p,i)=>{
+        const div = document.createElement("div");
+        div.className="pregunta";
+        div.innerHTML = `<p>${i+1}. ${p.pregunta}</p>` +
+          p.opciones.map(op=>`<label><input type="radio" name="preg${i}" value="${op}"> ${op}</label>`).join("<br>");
+        contenedor.appendChild(div);
+      });
+    }
+
+    function finalizar(){
+      let correctas=0, incorrectas=0;
+      preguntasData.forEach((p,i)=>{
+        const seleccion = document.querySelector(`input[name="preg${i}"]:checked`);
+        if(seleccion){
+          if(seleccion.value===p.respuesta) correctas++;
+          else incorrectas++;
+        } else {
+          incorrectas++;
+        }
+      });
+      document.getElementById("cuestionario").style.display="none";
+      const resultado = document.getElementById("resultado");
+      resultado.style.display="block";
+      resultado.innerHTML = `<h2>Resultados</h2>
+        <p>Correctas: ${correctas}</p>
+        <p>Incorrectas: ${incorrectas}</p>
+        <br>
+        <a href="materias.html">
+          <img class="icono-inicio" src="regreso.jpg" alt="Ir a inicio">
+        </a>`;
+    }
+  </script>
+</body>
+</html>

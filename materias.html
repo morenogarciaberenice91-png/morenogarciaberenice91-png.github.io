@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materias</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Header */
+    .header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between; /* icono izquierda y datos derecha */
+      align-items: center;
+      padding: 10px 20px;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .icono-inicio {
+      width: 60px;
+      height: auto;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+    .icono-inicio:hover { transform: scale(1.1); }
+
+    /* Caja de fecha y visitante */
+    .info-derecha {
+      text-align: right;
+      font-size: 1rem;
+      color: #333;
+      background: rgba(255,255,255,0.8);
+      padding: 8px 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    /* Título */
+    .titulo {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-top: 100px;
+      color: #0d47a1;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+      animation: animarTitulo 3s ease-in-out infinite alternate;
+    }
+    @keyframes animarTitulo {
+      from { transform: scale(0.95); opacity: 0.7; }
+      to   { transform: scale(1.05); opacity: 1; }
+    }
+
+    /* Botones */
+    .contenedor-botones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .btn-vermas, .btn-cuestionario {
+      display: inline-block;
+      padding: 15px 25px;
+      background-color: #0d47a1;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+    .btn-vermas:hover, .btn-cuestionario:hover {
+      background-color: #1565c0;
+      transform: scale(1.05);
+    }
+    .btn-cuestionario {
+      background-color: #1b5e20;
+    }
+    .btn-cuestionario:hover {
+      background-color: #2e7d32;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header con icono de inicio y datos -->
+  <header class="header">
+    <a href="index.html">
+      <img class="icono-inicio" src="icono de inicio.jpg" alt="Icono de inicio">
+    </a>
+    <div class="info-derecha">
+      <div id="fecha-hora"></div>
+      <div id="visitante"></div>
+    </div>
+  </header>
+
+  <!-- Título centrado -->
+  <h1 class="titulo">MATERIAS</h1>
+
+  <!-- Botones en filas de 2 -->
+  <main class="contenedor-botones">
+    <a href="diseo.html" class="btn-vermas">Diseño de Software</a>
+    <a href="codifica.html" class="btn-vermas">Codifica e Implementa</a>
+    <a href="quimica.html" class="btn-vermas">Química</a>
+    <a href="sociales.html" class="btn-vermas">Ciencias Sociales</a>
+    <a href="emocionales.html" class="btn-vermas">Recursos Socioemocionales</a>
+    <!-- Botón especial Cuestionario -->
+    <a href="cuestionario.html" class="btn-cuestionario">Cuestionario</a>
+  </main>
+
+  <script>
+    // Mostrar fecha y hora actual
+    function actualizarFechaHora() {
+      const ahora = new Date();
+      const opciones = { 
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      };
+      document.getElementById("fecha-hora").textContent = 
+        ahora.toLocaleDateString('es-MX', opciones);
+    }
+    setInterval(actualizarFechaHora, 1000);
+    actualizarFechaHora();
+
+    // Contador de visitantes (simple con localStorage)
+    let contador = localStorage.getItem("contadorVisitantes");
+    if (!contador) contador = 1;
+    else contador = parseInt(contador) + 1;
+    localStorage.setItem("contadorVisitantes", contador);
+    document.getElementById("visitante").textContent = "Visitante número: " + contador;
+  </script>
+</body>
+</html>
